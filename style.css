@@ -1,0 +1,198 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    transition: background 0.3s ease;
+}
+
+body.dark {
+    background: #1e1e1e;
+}
+
+.container {
+    background: #ffffff;
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+body.dark .container {
+    background: #2b2b2b;
+    color: #ffffff;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header button {
+    background: #6c757d;
+    padding: 6px 8px;
+    font-size: 14px;
+    border-radius: 6px;
+}
+
+/* Input */
+.input-box {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+input {
+    flex: 1;
+    padding: 9px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    transition: border 0.2s ease, background 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+body.dark input {
+    background: #3a3a3a;
+    color: #ffffff;
+    border: 1px solid #555;
+}
+
+button {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #007bff;
+    color: #ffffff;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+/* Filters */
+.filters {
+    display: flex;
+    gap: 6px;
+    margin: 15px 0;
+}
+
+.filters button {
+    flex: 1;
+    background: #6c757d;
+    font-size: 13px;
+}
+
+/* Stats */
+.stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.stats button {
+    background: #dc3545;
+    padding: 5px 9px;
+    font-size: 12px;
+}
+
+/* Todo list */
+ul {
+    list-style: none;
+}
+
+li {
+    background: #f1f1f1;
+    padding: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 6px;
+    cursor: grab;
+    animation: fadeIn 0.25s ease;
+    transition: background 0.3s ease, transform 0.15s ease;
+}
+
+li:hover {
+    transform: scale(1.01);
+}
+
+body.dark li {
+    background: #3a3a3a;
+}
+
+/* Completed */
+li.completed span {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+/* Dragging */
+li.dragging {
+    opacity: 0.4;
+}
+
+/* Actions */
+.actions button {
+    margin-left: 6px;
+    font-size: 12px;
+    padding: 5px 7px;
+}
+
+.edit {
+    background: #28a745;
+}
+
+.delete {
+    background: #dc3545;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile tweaks */
+@media (max-width: 480px) {
+    .container {
+        margin: 10px;
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    button {
+        padding: 8px 10px;
+    }
+}
